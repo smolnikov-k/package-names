@@ -1,2 +1,67 @@
-// Ameli client placeholder: the model is in development.
-module.exports = { name: 'ameli', status: 'in development', homepage: 'https://huggingface.co/smolnikov/ameli' };
+"use strict";
+
+const MODELS = {
+  "ameli-2b": {
+    id: "ameli-2b",
+    name: "Ameli 2B",
+    version: "0.6-flagship",
+    baseModel: "Qwen/Qwen3.5-2B",
+    repo: "smolnikov/Ameli-2B-GGUF",
+    url: "https://huggingface.co/smolnikov/Ameli-2B-GGUF",
+    recommendedQuant: "Q8_0",
+    recommendedFile: "Ameli-2B-Q8_0.gguf",
+    mmprojFile: "mmproj-Ameli-2B-BF16.gguf",
+    mtpDraftDepth: 3,
+    license: "Apache-2.0",
+  },
+  "ameli-4b": {
+    id: "ameli-4b",
+    name: "Ameli 4B",
+    version: "0.6-flagship",
+    baseModel: "Qwen/Qwen3.5-4B",
+    repo: "smolnikov/Ameli-4B-GGUF",
+    url: "https://huggingface.co/smolnikov/Ameli-4B-GGUF",
+    recommendedQuant: "Q4_K_M",
+    recommendedFile: "Ameli-4B-Q4_K_M.gguf",
+    mmprojFile: "mmproj-Ameli-4B-BF16.gguf",
+    mtpDraftDepth: 3,
+    license: "Apache-2.0",
+  },
+  "ameli-9b": {
+    id: "ameli-9b",
+    name: "Ameli 9B",
+    version: "0.6-flagship",
+    baseModel: "Qwen/Qwen3.5-9B",
+    repo: "smolnikov/Ameli-9B-GGUF",
+    url: "https://huggingface.co/smolnikov/Ameli-9B-GGUF",
+    recommendedQuant: "Q4_K_M",
+    recommendedFile: "Ameli-9B-Q4_K_M.gguf",
+    mmprojFile: "mmproj-Ameli-9B-BF16.gguf",
+    mtpDraftDepth: 3,
+    license: "Apache-2.0",
+  },
+  "ameli-27b": {
+    id: "ameli-27b",
+    name: "Ameli 27B",
+    version: "0.6-flagship",
+    baseModel: "Qwen/Qwen3.5-27B",
+    repo: "smolnikov/Ameli-27B-GGUF",
+    url: "https://huggingface.co/smolnikov/Ameli-27B-GGUF",
+    recommendedQuant: "Q4_K_M",
+    recommendedFile: "Ameli-27B-Q4_K_M.gguf",
+    mmprojFile: "mmproj-Ameli-27B-BF16.gguf",
+    mtpDraftDepth: 3,
+    license: "Apache-2.0",
+  },
+};
+
+module.exports = {
+  name: "ameli",
+  version: "0.1.0",
+  release: "v0.6-flagship",
+  status: "released",
+  license: "Apache-2.0",
+  homepage: "https://huggingface.co/smolnikov/ameli",
+  repository: "https://github.com/smolnikov-k/ameli",
+  models: MODELS,
+};
