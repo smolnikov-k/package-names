@@ -27,7 +27,7 @@
   "author": "Kirill Smolnikov",
   "main": "index.js",
   "bin": {
-    "ameli": "./bin/ameli.js"
+    "ameli": "bin/ameli.js"
   },
   "engines": {
     "node": ">=18.0.0"
