@@ -1,23 +1,35 @@
-# Ameli (`v0.6-flagship`)
+# ameli
 
-**Ameli** - линейка мультимодальных агентных моделей с приоритетом русского языка (`Apache-2.0`), подготовленная для локального запуска (`llama.cpp` / CapyAgent) с поддержкой инструментов, изображений (`mmproj`) и встроенным Native MTP (`mtp.layers.0`, `--spec-type draft-mtp`).
+CLI and model catalog for **Ameli** - a Russian-first multimodal agentic LLM family (**2B / 4B / 9B / 27B**) with built-in **Native MTP** speculative decoding and **Vision** (`mmproj`) for laptops, PCs, Apple Silicon, and smartphones (`Apache-2.0`).
 
-Разработка: Kirill Smolnikov / CapyAgent.
+## Quick Start
 
-## Репозитории моделей (Hugging Face)
+```bash
+# Auto-detect your RAM / VRAM / Apple Silicon and show the best model & flags
+npx ameli
 
-- Хаб линейки: https://huggingface.co/smolnikov/ameli
-- `Ameli-2B`: https://huggingface.co/smolnikov/Ameli-2B-GGUF (`Q8_0`, `Agent80 66/80 = 82.5%`, `Vision 5/5`, `Identity 20/20`)
-- `Ameli-4B`: https://huggingface.co/smolnikov/Ameli-4B-GGUF (`Q4_K_M`, `Agent80 75/80 = 93.8%`, `Vision 5/5`, `Identity 20/20`)
-- `Ameli-9B`: https://huggingface.co/smolnikov/Ameli-9B-GGUF (`Q4_K_M`, `Agent80 75/80 = 93.8%`, `Vision 5/5`, `Identity 20/20`)
-- `Ameli-27B`: https://huggingface.co/smolnikov/Ameli-27B-GGUF (`Q4_K_M`, `Agent80 78/80 = 97.5%`, `Vision 5/5`, `Identity 20/20`)
-- GitHub: https://github.com/smolnikov-k/ameli
+# Launch locally with Flash Attention + q8_0 KV cache + Native MTP
+npx ameli run
 
-## Использование в Node.js
+# Instant low-latency mode (no long <think> chain) for laptops
+npx ameli run 4b --fast
 
-```js
-const ameli = require("ameli");
-console.log(ameli.models["ameli-4b"].repo); // "smolnikov/Ameli-4B-GGUF"
+# Show iPhone & Android setup (PocketPal AI / ChatterUI)
+npx ameli mobile
+
+# Benchmark live tok/s on your machine
+npx ameli bench http://127.0.0.1:18434/v1 Ameli-9B
 ```
 
-Связанные модели: [Кивок](https://huggingface.co/smolnikov/kivok-0.3b) и [Мигом](https://huggingface.co/smolnikov/migom-2b).
+## Model Lineup
+
+- **`Ameli-2B` (`v0.7-mobile`)** - `IQ4_XS` (`1.27 GB`), `Q4_0` (`1.27 GB` ARM-fast), `Q4_K_M` (`1.35 GB`), `mmproj-Q8_0` (`365 MB`) -> [smolnikov/Ameli-2B-GGUF](https://huggingface.co/smolnikov/Ameli-2B-GGUF)
+- **`Ameli-4B` (`v0.7-edge`)** - `IQ4_XS` (`2.72 GB`), `Q4_0` (`2.71 GB`), `Q4_K_M` (`2.88 GB`), `mmproj-Q8_0` (`367 MB`) -> [smolnikov/Ameli-4B-GGUF](https://huggingface.co/smolnikov/Ameli-4B-GGUF)
+- **`Ameli-9B` (`v0.7-balanced`)** - `IQ4_XS` (`~5.15 GB` for 8 GB VRAM), `Q4_K_M` (`6.20 GB`, `Agent80 95.0%`), `Q8_0` (`9.79 GB`) -> [smolnikov/Ameli-9B-GGUF](https://huggingface.co/smolnikov/Ameli-9B-GGUF)
+- **`Ameli-27B` (`v0.6-flagship`)** - `Q4_K_M` (`17.72 GB`, `Agent80 97.5%`), `Q8_0` (`29.05 GB`) -> [smolnikov/Ameli-27B-GGUF](https://huggingface.co/smolnikov/Ameli-27B-GGUF)
+
+## Links
+
+- Site & benchmarks: [smolnikovresearch.ru/models/ameli](https://smolnikovresearch.ru/models/ameli/)
+- Hugging Face Hub: [huggingface.co/smolnikov/ameli](https://huggingface.co/smolnikov/ameli)
+- GitHub: [github.com/smolnikov-k/ameli](https://github.com/smolnikov-k/ameli)

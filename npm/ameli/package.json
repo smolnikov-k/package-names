@@ -1,10 +1,22 @@
 {
   "name": "ameli",
-  "version": "0.1.1",
-  "description": "Ameli v0.6-flagship - Russian-first multimodal agentic GGUF model family (2B, 4B, 9B, 27B) with Native MTP and vision mmproj for local llama.cpp and CapyAgent.",
+  "version": "0.2.0",
+  "description": "Ameli CLI & catalog - Russian-first multimodal agentic GGUF model family (2B, 4B, 9B, 27B) with hardware auto-tuning, Native MTP, and mobile/laptop profiles.",
   "license": "Apache-2.0",
-  "keywords": ["ameli", "llm", "agent", "russian", "tool-use", "gguf", "llama-cpp", "multimodal", "capyagent"],
-  "homepage": "https://huggingface.co/smolnikov/ameli",
+  "keywords": [
+    "ameli",
+    "llm",
+    "agent",
+    "russian",
+    "tool-use",
+    "gguf",
+    "llama-cpp",
+    "multimodal",
+    "mobile-ai",
+    "local-llm",
+    "capyagent"
+  ],
+  "homepage": "https://smolnikovresearch.ru/models/ameli/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/smolnikov-k/ameli.git"
@@ -14,5 +26,19 @@
   },
   "author": "Kirill Smolnikov",
   "main": "index.js",
-  "files": ["index.js", "README.md", "LICENSE"]
+  "bin": {
+    "ameli": "./bin/ameli.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/cli.test.js"
+  },
+  "files": [
+    "index.js",
+    "bin/ameli.js",
+    "README.md",
+    "LICENSE"
+  ]
 }
