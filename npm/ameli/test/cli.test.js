@@ -12,7 +12,7 @@ test("recommendProfile selects optimal model & quant across hardware tiers", () 
   assert.equal(pkg.recommendProfile({ ramGb: 6, vramGb: 0, appleSilicon: false, cpuThreads: 8 }).modelId, "ameli-2b");
   assert.equal(pkg.recommendProfile({ ramGb: 8, vramGb: 0, appleSilicon: true, cpuThreads: 8 }).modelId, "ameli-4b");
   assert.equal(pkg.recommendProfile({ ramGb: 16, vramGb: 0, appleSilicon: true, cpuThreads: 10 }).modelId, "ameli-9b");
-  assert.equal(pkg.recommendProfile({ ramGb: 16, vramGb: 8, appleSilicon: false, cpuThreads: 12 }).quant, "IQ4_XS");
+  assert.equal(pkg.recommendProfile({ ramGb: 16, vramGb: 8, appleSilicon: false, cpuThreads: 12 }).quant, "Q4_0");
   assert.equal(pkg.recommendProfile({ ramGb: 32, vramGb: 12, appleSilicon: false, cpuThreads: 16 }).quant, "Q4_K_M");
   assert.equal(pkg.recommendProfile({ ramGb: 64, vramGb: 24, appleSilicon: false, cpuThreads: 16 }).quant, "Q8_0");
 });

@@ -33,9 +33,8 @@ const MODELS = {
     url: "https://huggingface.co/smolnikov/Ameli-4B-GGUF",
     recommendedQuant: "Q4_K_M",
     quants: {
-      IQ4_XS: { file: "Ameli-4B-IQ4_XS.gguf", sizeGb: 2.72, note: "8 GB RAM laptops / flagship phones" },
-      Q4_0: { file: "Ameli-4B-Q4_0.gguf", sizeGb: 2.71, note: "ARM-fast (Apple Silicon / Snapdragon)" },
-      Q4_K_M: { file: "Ameli-4B-Q4_K_M.gguf", sizeGb: 2.88, note: "Balanced laptop & Mac 8 GB" },
+      IQ4_XS: { file: "Ameli-4B-IQ4_XS.gguf", sizeGb: 2.72, note: "8 GB RAM laptops / flagship phones (Agent80 74/80, Fast 6/6 in 996ms)" },
+      Q4_K_M: { file: "Ameli-4B-Q4_K_M.gguf", sizeGb: 2.88, note: "Balanced laptop & Mac 8 GB (Agent80 75/80)" },
       Q8_0: { file: "Ameli-4B-Q8_0.gguf", sizeGb: 4.61, note: "High-precision 4B" },
     },
     recommendedFile: "Ameli-4B-Q4_K_M.gguf",
@@ -53,7 +52,7 @@ const MODELS = {
     url: "https://huggingface.co/smolnikov/Ameli-9B-GGUF",
     recommendedQuant: "Q4_K_M",
     quants: {
-      IQ4_XS: { file: "Ameli-9B-IQ4_XS.gguf", sizeGb: 5.15, note: "Fits 100% in 8 GB VRAM / 8 GB Mac" },
+      Q4_0: { file: "Ameli-9B-Q4_0.gguf", sizeGb: 5.83, note: "ARM-fast (+19.7%) & 8 GB VRAM (Agent80 74/80)" },
       Q4_K_M: { file: "Ameli-9B-Q4_K_M.gguf", sizeGb: 6.20, note: "Recommended for 16 GB Mac / 12 GB+ GPU (Agent80 95%)" },
       Q8_0: { file: "Ameli-9B-Q8_0.gguf", sizeGb: 9.79, note: "Lossless workstation 24 GB+ VRAM" },
     },
@@ -178,11 +177,11 @@ function recommendProfile(hw) {
     return {
       preset: "pc-gpu-8gb",
       modelId: "ameli-9b",
-      quant: "IQ4_XS",
+      quant: "Q4_0",
       ctxSize: 16384,
       ngl: 99,
       threads,
-      note: "8 GB VRAM: Ameli-9B IQ4_XS (~5.15 GB) + q8_0 KV cache fits 100% in VRAM.",
+      note: "8 GB VRAM: Ameli-9B Q4_0 (5.83 GB, +19.7% speed, Agent80 74/80) + q8_0 KV fits 100% in VRAM.",
     };
   }
   if (apple) {
@@ -211,11 +210,11 @@ function recommendProfile(hw) {
     return {
       preset: "laptop-16gb-cpu",
       modelId: "ameli-9b",
-      quant: "IQ4_XS",
+      quant: "Q4_0",
       ctxSize: 16384,
       ngl: 0,
       threads,
-      note: "16 GB RAM CPU laptop: Ameli-9B IQ4_XS (or Ameli-4B Q4_K_M for faster tok/s).",
+      note: "16 GB RAM CPU laptop: Ameli-9B Q4_0 (5.83 GB, +19.7% speed) or Ameli-4B IQ4_XS (2.72 GB) for faster tok/s.",
     };
   }
   if (ram >= 7) {
